@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Plant Analyzer - Recognise. Understand. Decide.</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4a28">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🌿 AI Plant Analyzer</div>
+  <nav><a href="#identify">Identify</a><a href="#collection">My collection</a><a href="#safety">Safety</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Recognise. Understand. Decide.</h1>
+  <p>Snap or upload a photo of a plant, flower, fruit or mushroom. Get possible matches, a readable species card, and choose whether to keep it.</p>
+  <a class="btn" href="#identify">Start identifying</a>
+</section>
+
+<section class="steps">
+  <div><b>01 Capture</b><span>Camera or gallery</span></div>
+  <div><b>02 Analyse</b><span>Trained AI model</span></div>
+  <div><b>03 Review</b><span>Candidates + caution</span></div>
+  <div><b>04 Decide</b><span>Save or discard</span></div>
+</section>
+
+<main>
+  <section id="identify" class="panel">
+    <h2>Identify</h2>
+    <p class="muted" id="modelStatus">Loading model…</p>
+    <div class="row">
+      <label class="btn">📷 Take photo
+        <input id="camInput" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <label class="btn ghost">🖼 Choose from gallery
+        <input id="galInput" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+    <p class="muted" style="margin-bottom:0">What is in the photo?</p>
+    <div class="row" id="kindRow" role="group" aria-label="Photo type">
+      <button type="button" class="btn ghost kind active" data-kind="auto">✨ Auto-detect</button>
+      <button type="button" class="btn ghost kind" data-kind="plant">🌿 Plant / fruit</button>
+      <button type="button" class="btn ghost kind" data-kind="fungi">🍄 Mushroom</button>
+    </div>
+    <div id="preview" class="preview" hidden>
+      <img id="previewImg" alt="Selected photo">
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section id="collection" class="panel">
+    <h2>My collection</h2>
+    <p class="muted">Cards appear here only when you choose to save them. Stored on this device.</p>
+    <div id="saved" class="grid"></div>
+  </section>
+
+  <section id="safety" class="panel warn">
+    <h2>Safety &amp; limits</h2>
+    <ul>
+      <li>A match is a <b>suggestion, not a definitive identification</b>.</li>
+      <li>Never eat, handle or use a wild plant, fruit or mushroom based only on an automated prediction. Ask a qualified local expert.</li>
+      <li>Mushroom identification from a photo is unreliable, and a wrong answer can be fatal. Mushrooms are shown with hazard information only, never cooking instructions.</li>
+      <li>High confidence does not prove something is harmless.</li>
+      <li>Photos are analysed in your browser. If you press "Identify online", the photo is sent through this app's server to Pl@ntNet (plants) or a mushroom identification service (mushrooms). Background text comes from Wikipedia.</li>
+      <li>The model is a MobileNetV2 classifier fine-tuned on a limited set of plant, fruit and mushroom-genus classes. It can only recognise those classes and may be wrong on anything else.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>AI Plant Analyzer</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="species.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
